@@ -6,7 +6,7 @@ A responsive loan EMI calculator built with React that helps users estimate mont
 
 ## Live Demo
 
-Coming soon.
+[Credit EMI Studio](https://credit-emi-studio.vercel.app) 
 
 ## Features
 

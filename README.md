@@ -1,99 +1,111 @@
-# Credit EMI Studio
+<div align="center">
 
-A responsive loan EMI calculator built with React that helps users estimate monthly loan repayments, total interest, and total repayment through an interactive interface.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:164e63,100:0e7490&height=190&section=header&text=CREDIT%20EMI%20STUDIO&fontSize=38&fontColor=ffffff&fontAlignY=38&desc=Understand%20your%20loan%20before%20you%20commit.&descAlignY=60&descSize=15&animation=fadeIn" width="100%" alt="Credit EMI Studio banner"/>
 
-*Independent sample implementation for the Credit Samadhaan Frontend Developer assessment.*
+### A responsive loan calculator built with React
 
-## Live Demo
+<a href="https://credit-emi-studio.vercel.app/">
+  <img src="https://img.shields.io/badge/OPEN%20LIVE%20APP-0E7490?style=for-the-badge&logo=vercel&logoColor=white" alt="Open live app"/>
+</a>
+<a href="https://github.com/ChilukaMinender/credit-emi-studio">
+  <img src="https://img.shields.io/badge/VIEW%20SOURCE-0F172A?style=for-the-badge&logo=github&logoColor=white" alt="View source"/>
+</a>
 
-[Credit EMI Studio](https://credit-emi-studio.vercel.app) 
+<br/><br/>
 
-## Features
+<img src="https://img.shields.io/badge/React-UI-61DAFB?style=flat-square&logo=react&logoColor=black"/>
+<img src="https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=flat-square&logo=javascript&logoColor=black"/>
+<img src="https://img.shields.io/badge/Vite-Build-646CFF?style=flat-square&logo=vite&logoColor=white"/>
+<img src="https://img.shields.io/badge/Recharts-Visualization-22A699?style=flat-square"/>
+<img src="https://img.shields.io/badge/Responsive-Design-0E7490?style=flat-square"/>
 
-- Calculate monthly EMI using the standard reducing-balance formula.
-- Display total interest and total repayment.
-- Interactive sliders and numeric inputs.
-- Real-time calculations when loan details change.
-- Input validation with clear error messages.
-- Supports zero-interest loans.
-- Principal versus interest breakdown using an interactive doughnut chart.
-- Reset calculator to default values.
-- Responsive design for desktop, tablet, and mobile.
-- Lazy-loaded chart component to reduce the initial JavaScript bundle size.
+</div>
 
-## Tech Stack
+---
 
-- React
-- JavaScript (ES6+)
-- Vite
-- CSS3
-- Recharts
-- Lucide React
+## The idea
 
-## EMI Formula
+Loan terms can be difficult to compare when the monthly payment, interest cost, and total repayment are shown separately. **Credit EMI Studio** brings these figures together in one responsive interface.
+
+Adjust the loan amount, annual interest rate, or tenure and see the estimated repayment update immediately.
+
+## What you can do
+
+| Feature | What it does |
+|---|---|
+| Live EMI calculation | Recalculates as loan inputs change |
+| Principal & interest summary | Separates the amount borrowed from interest payable |
+| Payment visualization | Interactive doughnut chart for the repayment split |
+| Flexible inputs | Numeric fields and sliders |
+| Input validation | Clear feedback for values outside supported limits |
+| Zero-interest support | Handles 0% interest without dividing by zero |
+| Reset | Restores the calculator's default values |
+| Responsive layout | Works across desktop, tablet, and mobile screens |
+
+## Under the hood
 
 The calculator uses the standard reducing-balance EMI formula:
 
-**EMI = P × R × (1 + R)^N / ((1 + R)^N − 1)**
+<div align="center">
 
-Where:
+**EMI = P × R × (1 + R)ⁿ / ((1 + R)ⁿ − 1)**
 
-- P = Principal loan amount
-- R = Monthly interest rate (annual interest rate / 12 / 100)
-- N = Loan tenure in months
+</div>
 
-For zero-interest loans:
+- **P** — principal loan amount
+- **R** — monthly interest rate (annual rate ÷ 12 ÷ 100)
+- **n** — loan tenure in months
 
-**EMI = Principal / Tenure**
+For a zero-interest loan, the calculation becomes:
 
-## Input Validation
+**EMI = Principal ÷ Tenure**
 
-| Input | Accepted Range |
-|---|---|
-| Loan Amount | ₹10,000 – ₹1,00,00,000 |
-| Interest Rate | 0% – 30% |
-| Loan Tenure | 1 – 360 months |
+### Supported input limits
 
-Invalid inputs are handled with appropriate validation messages.
+| Input | Supported range |
+|---|---:|
+| Loan amount | ₹10,000 – ₹1,00,00,000 |
+| Annual interest rate | 0% – 30% |
+| Loan tenure | 1 – 360 months |
 
-## Installation and Setup
+## Built with
 
-### 1. Clone the repository
+- **React** — component-based interface
+- **JavaScript (ES6+)** — calculation and interaction logic
+- **Vite** — development and production build
+- **CSS3** — responsive styling
+- **Recharts** — principal-versus-interest chart
+- **Lucide React** — interface icons
+
+## A small engineering detail
+
+The chart is lazy-loaded so the visualization code does not need to be part of the initial page load. This keeps the main application bundle lighter and loads the chart when it is needed.
+
+## Run it locally
 
 ```bash
 git clone https://github.com/ChilukaMinender/credit-emi-studio.git
-```
-
-### 2. Navigate to the project directory
-
-```bash
 cd credit-emi-studio
-```
-
-### 3. Install dependencies
-
-```bash
 npm install
-```
-
-### 4. Start the development server
-
-```bash
 npm run dev
 ```
 
-Open the local URL displayed in your terminal.
+Open the local address printed by Vite.
 
-## Available Scripts
+### Useful scripts
 
-| Command | Description |
+| Command | Purpose |
 |---|---|
-| `npm run dev` | Starts the development server |
-| `npm run build` | Creates the production build |
-| `npm run lint` | Checks code quality |
-| `npm run preview` | Previews the production build locally |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Create the production build |
+| `npm run lint` | Run ESLint checks |
+| `npm run preview` | Preview the production build |
 
-## Project Structure
+## Validation & quality checks
+
+The project has been checked against standard and zero-interest calculations, invalid amount/rate/tenure values, and reset behavior. ESLint checks pass, and the production build completes successfully.
+
+## Project structure
 
 ```text
 credit-emi-studio/
@@ -114,21 +126,22 @@ credit-emi-studio/
 └── README.md
 ```
 
-## Testing
+## About this project
 
-The calculator was manually tested with the following scenarios:
+This is an independent sample implementation created as a frontend development assessment project.
 
-- Standard interest calculations.
-- Zero-interest calculations.
-- Invalid loan amounts.
-- Interest rates outside the accepted range.
-- Invalid loan tenure.
-- Reset functionality.
+**Disclaimer:** Results are estimates for learning and planning. Actual repayment amounts may differ based on lender terms, fees, compounding rules, and other charges.
 
-**Code Quality:** ESLint checks pass without errors.
+---
 
-**Production Build:** Successfully generated using `npm run build`.
+<div align="center">
 
-## Disclaimer
+**Built by [Chiluka Minender](https://github.com/ChilukaMinender)**
 
-This calculator provides estimated loan repayment figures for educational and financial planning purposes. Actual loan terms, fees, interest calculations, and repayment amounts may vary depending on the lender.
+[Portfolio](https://minender-portfolio.netlify.app/) ·
+[LinkedIn](https://www.linkedin.com/in/chiluka-minender) ·
+[Email](mailto:mininani73374@gmail.com)
+
+<sub>Make the numbers clear. Make the decision informed.</sub>
+
+</div>
